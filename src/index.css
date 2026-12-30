@@ -1,0 +1,1203 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --ador-blue: #004AAD;
+  --ador-white: #FFFFFF;
+  --ador-canvas-bg: #FFFFFF;
+  --ador-canvas-fg: #004AAD;
+  --ador-card-bg: #FFFFFF;
+  --ador-card-border: #004AAD;
+  --ador-accent: #004AAD;
+}
+
+html.dark,
+html[data-theme="dark"] {
+  --ador-canvas-bg: #040D1A;
+  --ador-canvas-fg: #FFFFFF;
+  --ador-card-bg: #004AAD;
+  --ador-card-border: #FFFFFF;
+  --ador-accent: #FFFFFF;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    overflow-x: clip;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  body,
+  #root {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    max-width: 100%;
+    width: 100%;
+    min-height: 100dvh;
+    min-height: 100svh;
+    background-color: var(--ador-canvas-bg);
+    color: var(--ador-canvas-fg);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  @supports not (overflow-x: clip) {
+    body {
+      overflow-x: hidden;
+    }
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+}
+
+/* Native <option> elements inside <select> dropdowns */
+select option {
+  background-color: #FFFFFF;
+  color: #004AAD;
+  font-weight: 600;
+}
+
+html.dark select option,
+html[data-theme="dark"] select option {
+  background-color: #004AAD;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   HERO & COMPONENT LAYOUT UTILITIES
+   ========================================================================== */
+.hero-fullbleed-banner {
+  background-color: #004AAD;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  overflow-x: hidden;
+  max-width: 100%;
+  --hero-progress: 0;
+}
+
+.hero-bg-layer {
+  position: absolute;
+  top: -48px;
+  right: 0;
+  bottom: -48px;
+  left: 0;
+  background-color: #004AAD;
+  background-image: url("https://www.thomaskeith.school/wp-content/uploads/2025/08/g8c53ddc0d625e57542f0dd30d1cf0dc245dc99baeaa70c027d5f3fac41e6f07f07bd1583fd25813e4ff2802a6fe6b99fa0f528066a54c9770aed6edb3788c2bb_1280-3964050.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translate3d(0, 0, 0) scale(1.06);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    135deg,
+    rgba(0, 74, 173, 0.72) 0%,
+    rgba(0, 74, 173, 0.88) 55%,
+    rgba(0, 74, 173, 0.95) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+html.dark .hero-fullbleed-banner,
+html[data-theme="dark"] .hero-fullbleed-banner {
+  background-color: #004AAD;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-action-btn {
+  min-width: 0;
+  min-height: 46px;
+  height: auto;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 0.75rem 1.35rem;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.hero-stat-tile {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease;
+}
+
+@media (max-width: 767px) {
+  .hero-fullbleed-banner {
+    border-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+  }
+
+  .hero-action-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0.75rem 1rem;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-action-btn {
+    min-width: 168px;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS & HARDWARE-ACCELERATED TRANSITIONS
+   ========================================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes multiDirectionLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-48px, 0, 0) scale(0.95);
+  }
+  65% {
+    transform: translate3d(4px, 0, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes multiDirectionRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0) scale(0.95);
+  }
+  65% {
+    transform: translate3d(-4px, 0, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes multiDirectionUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0) scale(0.95);
+  }
+  65% {
+    transform: translate3d(0, -4px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes splitYEntrance {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) scaleY(0.5) translate3d(0, 24px, 0);
+    transform-origin: center top;
+  }
+  60% {
+    transform: perspective(1000px) scaleY(1.04) translate3d(0, -3px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) scaleY(1) translate3d(0, 0, 0);
+    transform-origin: center top;
+  }
+}
+
+@keyframes flip3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-28deg) rotateX(8deg) scale(0.92);
+  }
+  65% {
+    transform: perspective(1200px) rotateY(4deg) rotateX(-2deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-multi-left {
+  animation: multiDirectionLeft 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-multi-right {
+  animation: multiDirectionRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-multi-up {
+  animation: multiDirectionUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-split-y {
+  animation: splitYEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-flip-3d {
+  animation: flip3D 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroBadgeReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroTitleMaskReveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroCopyReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroButtonLift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroTileReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-overlay-content,
+.hero-reveal-badge,
+.hero-reveal-title,
+.hero-reveal-subtitle,
+.hero-reveal-desc,
+.hero-reveal-btn-1,
+.hero-reveal-btn-2,
+.hero-reveal-btn-3,
+.hero-reveal-btn-4,
+.hero-reveal-stat-1,
+.hero-reveal-stat-2,
+.hero-reveal-stat-3,
+.hero-reveal-stat-4,
+.hero-reveal-1,
+.hero-reveal-2,
+.hero-reveal-3,
+.hero-reveal-4,
+.hero-reveal-5,
+.hero-slide-in-right,
+.hero-slide-in-right-delay-1,
+.hero-slide-in-right-delay-2,
+.hero-slide-in-right-delay-3 {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bg-layer {
+    transform: translate3d(0, calc(var(--hero-progress, 0) * 40px), 0) scale(1.06);
+    will-change: transform;
+  }
+
+  .hero-overlay-content {
+    transform: translate3d(0, calc(var(--hero-progress, 0) * -22px), 0);
+    opacity: calc(1 - var(--hero-progress, 0) * 0.15);
+    will-change: transform, opacity;
+  }
+
+  .hero-reveal-badge,
+  .hero-reveal-1,
+  .hero-slide-in-right {
+    will-change: transform, opacity;
+    animation: heroBadgeReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) 0ms backwards;
+  }
+
+  .hero-reveal-title,
+  .hero-reveal-2,
+  .hero-slide-in-right-delay-1 {
+    will-change: transform, opacity, clip-path;
+    animation: heroTitleMaskReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) 90ms backwards;
+  }
+
+  .hero-reveal-subtitle,
+  .hero-reveal-3,
+  .hero-slide-in-right-delay-2 {
+    will-change: transform, opacity;
+    animation: heroCopyReveal 440ms cubic-bezier(0.22, 1, 0.36, 1) 180ms backwards;
+  }
+
+  .hero-reveal-desc {
+    will-change: transform, opacity;
+    animation: heroCopyReveal 440ms cubic-bezier(0.22, 1, 0.36, 1) 240ms backwards;
+  }
+
+  .hero-reveal-btn-1,
+  .hero-reveal-4,
+  .hero-slide-in-right-delay-3 {
+    will-change: transform, opacity;
+    animation: heroButtonLift 300ms cubic-bezier(0.22, 1, 0.36, 1) 300ms backwards;
+  }
+
+  .hero-reveal-btn-2 {
+    will-change: transform, opacity;
+    animation: heroButtonLift 300ms cubic-bezier(0.22, 1, 0.36, 1) 330ms backwards;
+  }
+
+  .hero-reveal-btn-3 {
+    will-change: transform, opacity;
+    animation: heroButtonLift 300ms cubic-bezier(0.22, 1, 0.36, 1) 360ms backwards;
+  }
+
+  .hero-reveal-btn-4 {
+    will-change: transform, opacity;
+    animation: heroButtonLift 300ms cubic-bezier(0.22, 1, 0.36, 1) 390ms backwards;
+  }
+
+  .hero-reveal-stat-1,
+  .hero-reveal-5 {
+    will-change: transform, opacity;
+    animation: heroTileReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) 360ms backwards;
+  }
+
+  .hero-reveal-stat-2 {
+    will-change: transform, opacity;
+    animation: heroTileReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) 400ms backwards;
+  }
+
+  .hero-reveal-stat-3 {
+    will-change: transform, opacity;
+    animation: heroTileReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) 440ms backwards;
+  }
+
+  .hero-reveal-stat-4 {
+    will-change: transform, opacity;
+    animation: heroTileReveal 210ms cubic-bezier(0.22, 1, 0.36, 1) 480ms backwards;
+  }
+
+  .hero-action-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero-action-btn:active {
+    transform: translateY(0);
+  }
+
+  .hero-stat-tile:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.mission-book-left {
+  transform-origin: right center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
+  will-change: transform, opacity;
+}
+
+.mission-book-left.is-closed {
+  opacity: 0;
+  transform: perspective(1400px) rotateY(68deg) scale(0.92);
+}
+
+.mission-book-left.is-open {
+  opacity: 1;
+  transform: perspective(1400px) rotateY(0deg) scale(1);
+}
+
+.vision-book-right {
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
+  will-change: transform, opacity;
+}
+
+.vision-book-right.is-closed {
+  opacity: 0;
+  transform: perspective(1400px) rotateY(-68deg) scale(0.92);
+}
+
+.vision-book-right.is-open {
+  opacity: 1;
+  transform: perspective(1400px) rotateY(0deg) scale(1);
+}
+
+@keyframes bentoPrismDropIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 36px, -40px) rotateX(14deg) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, -3px, 6px) rotateX(-2deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.bento-prism-card-enter {
+  animation: bentoPrismDropIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pixelGatherInward {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(var(--tx, var(--px-tx, 80px)), var(--ty, var(--px-ty, 60px)), 0) scale(0.22) rotate(14deg);
+    border-radius: 6px;
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(calc(var(--tx, var(--px-tx, 80px)) * 0.12), calc(var(--ty, var(--px-ty, 60px)) * 0.12), 0) scale(1.04) rotate(0deg);
+    border-radius: 2px;
+  }
+  80% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(1);
+    border-radius: 0px;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cardPixelMaterialize {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.92);
+  }
+  45% {
+    opacity: 0.65;
+    transform: translate3d(0, 4px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-pixel-gather-tile {
+  animation: pixelGatherInward 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-pixel-materialize {
+  animation: cardPixelMaterialize 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes registerGridGatherFast {
+  0% {
+    opacity: 0.78;
+    transform: translate3d(var(--rg-x, 0px), var(--rg-y, 0px), 0) scale(0.28);
+  }
+  65% {
+    opacity: 0.34;
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+}
+
+.register-grid-tile {
+  position: absolute;
+  width: 6.25%;
+  height: 6.25%;
+  background-color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  transform: translate3d(0px, 0px, 0px) scale(1);
+  pointer-events: none;
+  contain: layout style paint;
+  will-change: auto;
+}
+
+.register-grid-overlay.is-gathering .register-grid-tile {
+  will-change: transform, opacity;
+  animation: registerGridGatherFast 95ms cubic-bezier(0.22, 1, 0.36, 1) var(--rg-delay, 0ms) both;
+}
+
+.register-grid-overlay.is-settled .register-grid-tile {
+  will-change: auto;
+  opacity: 0;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-grid-overlay.is-gathering .register-grid-tile {
+    animation: none;
+    opacity: 0;
+    will-change: auto;
+  }
+}
+
+.faq-item-card {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.faq-icon-morph {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+
+.timeline-milestone-card {
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.timeline-milestone-card.hidden-left {
+  opacity: 0;
+  transform: translate3d(-56px, 14px, 0) scale(0.95);
+}
+
+.timeline-milestone-card.hidden-right {
+  opacity: 0;
+  transform: translate3d(56px, 14px, 0) scale(0.95);
+}
+
+.timeline-milestone-card.in-focus {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ==========================================================================
+   PDF VIEWER & MODAL VIEWPORT CONTAINMENT
+   ========================================================================== */
+.pdf-viewer-viewport {
+  overflow-y: scroll;
+  overflow-x: auto;
+  scrollbar-gutter: stable both-inline;
+  contain: layout paint;
+  min-height: 280px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pdf-page-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background-color: #FFFFFF;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.app-modal-container {
+  max-height: 100dvh;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 640px) {
+  .app-modal-container {
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+}
+
+.app-modal-body {
+  flex: 0 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 1.25rem;
+  scroll-padding-top: 1.5rem;
+  scroll-padding-bottom: 1.5rem;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  .app-modal-body.keyboard-field-focused {
+    padding-bottom: 32vh;
+    scroll-padding-bottom: 32vh;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-modal-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .app-modal-body select,
+  .app-modal-body textarea,
+  .signin-modal-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  .signin-modal-body select,
+  .signin-modal-body textarea {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+  }
+}
+
+/* Locked Sign-In Modal Card — zero focus elongation, zero autofill/helper shifts */
+.signin-modal-container {
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.signin-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.signin-modal-body input:-webkit-autofill,
+.signin-modal-body input:-webkit-autofill:hover,
+.signin-modal-body input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #004AAD;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+.monthly-report-modal-window {
+  height: 90vh;
+  height: 90dvh;
+  max-height: 90vh;
+  max-height: 90dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   DISTINCT BUTTON PRESS & ACTIVE STATE FEEDBACK + DARK MODE 1-ON-1 VISIBILITY
+   ========================================================================== */
+button,
+[role="button"],
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"] {
+  opacity: 1;
+  transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease;
+}
+
+button:active:not(:disabled),
+[role="button"]:active:not(:disabled),
+button[aria-pressed="true"],
+button[aria-selected="true"],
+.btn-pressed {
+  opacity: 0.8 !important;
+  transform: translateY(1px) scale(0.985) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28), 0 0 0 2px currentColor !important;
+}
+
+html.dark .hero-stats-bar,
+html[data-theme="dark"] .hero-stats-bar,
+html.dark .hero-stats-bar *,
+html[data-theme="dark"] .hero-stats-bar * {
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+#ador-confirm-telegram-btn,
+#ador-confirm-telegram-btn:link,
+#ador-confirm-telegram-btn:visited,
+#ador-confirm-telegram-btn:hover,
+#ador-confirm-telegram-btn:active,
+#ador-confirm-telegram-btn:focus,
+#ador-confirm-telegram-btn *,
+.ador-white-cta-btn,
+.ador-white-cta-btn:link,
+.ador-white-cta-btn:visited,
+.ador-white-cta-btn:hover,
+.ador-white-cta-btn:active,
+.ador-white-cta-btn:focus,
+.ador-white-cta-btn * {
+  background-color: #FFFFFF !important;
+  color: #004AAD !important;
+  -webkit-text-fill-color: #004AAD !important;
+  font-weight: 700 !important;
+}
+
+#sticky-account-pill-toolbar,
+#sticky-account-pill-toolbar > span,
+#sticky-account-pill-toolbar > button {
+  border-radius: 9999px !important;
+}
+
+#sticky-account-pill-toolbar > span.bg-white,
+#sticky-account-pill-toolbar > button,
+#sticky-account-pill-toolbar > button > span {
+  background-color: #FFFFFF !important;
+  color: #004AAD !important;
+  -webkit-text-fill-color: #004AAD !important;
+  font-weight: 700 !important;
+}
+
+#sticky-account-pill-wrapper {
+  position: fixed !important;
+  bottom: max(0.75rem, env(safe-area-inset-bottom)) !important;
+  left: 0 !important;
+  right: 0 !important;
+  inset-inline: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  z-index: 9999 !important;
+}
+
+body.ador-interview-room-active #sticky-account-pill-wrapper {
+  display: none !important;
+}
+
+.ador-interview-backdrop {
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+.ador-interview-stage {
+  width: 100%;
+  max-width: 100%;
+  min-height: 70dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .ador-interview-backdrop {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+  }
+
+  .ador-interview-stage {
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border-width: 0 !important;
+  }
+}
+
+#sticky-account-pill-toolbar {
+  pointer-events: auto !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.375rem !important;
+  width: fit-content !important;
+  max-width: calc(100vw - 1rem) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+@keyframes adorSectionPulseHighlight {
+  0% {
+    outline: 4px solid #004AAD;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 6px #004AAD;
+  }
+  70% {
+    outline: 4px solid #004AAD;
+    outline-offset: 6px;
+    box-shadow: 0 0 0 4px #004AAD;
+  }
+  100% {
+    outline: 2px solid #004AAD;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
+
+.ador-section-deep-highlight {
+  outline: 4px solid #004AAD !important;
+  outline-offset: 4px !important;
+  animation: adorSectionPulseHighlight 2.2s ease-out forwards;
+}
+
+html.dark .ador-section-deep-highlight,
+html[data-theme="dark"] .ador-section-deep-highlight {
+  outline: 4px solid #FFFFFF !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 6px #004AAD !important;
+}
+
+@keyframes adorDrawerSlideInLeft {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes adorDrawerSlideInRight {
+  0% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.ador-drawer-slide-in-start {
+  animation: adorDrawerSlideInLeft 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+[dir="rtl"] .ador-drawer-slide-in-start {
+  animation-name: adorDrawerSlideInRight;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ador-drawer-slide-in-start {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Dual-Mode Welcome Banner Animations (GPU-accelerated only)
+   ============================================================ */
+
+@keyframes adorBurstOverlayFade {
+  0% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes adorBurstLeftRibbon {
+  0% {
+    opacity: 0;
+    transform: translate3d(-120%, 10px, 0) scaleX(0.4) rotate(-14deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(8%, 0, 0) scaleX(1.08) rotate(-8deg);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate3d(42%, -18px, 0) scaleX(0.95) rotate(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(115%, -42px, 0) scaleX(0.7) rotate(6deg);
+  }
+}
+
+@keyframes adorBurstRightRibbon {
+  0% {
+    opacity: 0;
+    transform: translate3d(120%, 10px, 0) scaleX(0.4) rotate(14deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-8%, 0, 0) scaleX(1.08) rotate(8deg);
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate3d(-42%, -18px, 0) scaleX(0.95) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-115%, -42px, 0) scaleX(0.7) rotate(-6deg);
+  }
+}
+
+@keyframes adorBurstSparkLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 20px, 0) scale(0.3) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(60px, -24px, 0) scale(1.15) rotate(120deg);
+  }
+  65% {
+    opacity: 0.9;
+    transform: translate3d(180px, 14px, 0) scale(0.95) rotate(260deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(260px, 80px, 0) scale(0.4) rotate(360deg);
+  }
+}
+
+@keyframes adorBurstSparkRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(40px, 20px, 0) scale(0.3) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(-60px, -24px, 0) scale(1.15) rotate(-120deg);
+  }
+  65% {
+    opacity: 0.9;
+    transform: translate3d(-180px, 14px, 0) scale(0.95) rotate(-260deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-260px, 80px, 0) scale(0.4) rotate(-360deg);
+  }
+}
+
+@keyframes adorBurstBadgePop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.72);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.06);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.94);
+  }
+}
+
+@keyframes adorWelcomeSettle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes adorWelcomeCurtain {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0.14;
+  }
+  55% {
+    transform: translate3d(10%, 0, 0);
+    opacity: 0.1;
+  }
+  100% {
+    transform: translate3d(115%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes adorWelcomeCurtainRtl {
+  0% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0.14;
+  }
+  55% {
+    transform: translate3d(-10%, 0, 0);
+    opacity: 0.1;
+  }
+  100% {
+    transform: translate3d(-115%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes adorWelcomeUnderlineSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.ador-burst-overlay {
+  animation: adorBurstOverlayFade 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity;
+}
+
+.ador-burst-ribbon-left {
+  animation: adorBurstLeftRibbon 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.ador-burst-ribbon-right {
+  animation: adorBurstRightRibbon 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.ador-burst-spark-left {
+  animation: adorBurstSparkLeft 2.5s cubic-bezier(0.18, 0.89, 0.32, 1.15) both;
+  will-change: transform, opacity;
+}
+
+.ador-burst-spark-right {
+  animation: adorBurstSparkRight 2.5s cubic-bezier(0.18, 0.89, 0.32, 1.15) both;
+  will-change: transform, opacity;
+}
+
+.ador-burst-badge-pop {
+  animation: adorBurstBadgePop 2.7s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
+  will-change: transform, opacity;
+}
+
+.ador-welcome-banner-enter {
+  animation: adorWelcomeSettle 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.ador-welcome-curtain-sweep {
+  animation: adorWelcomeCurtain 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+[dir="rtl"] .ador-welcome-curtain-sweep {
+  animation-name: adorWelcomeCurtainRtl;
+}
+
+.ador-welcome-underline {
+  transform-origin: left center;
+  animation: adorWelcomeUnderlineSweep 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  will-change: transform, opacity;
+}
+
+[dir="rtl"] .ador-welcome-underline {
+  transform-origin: right center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ador-burst-overlay,
+  .ador-burst-ribbon-left,
+  .ador-burst-ribbon-right,
+  .ador-burst-spark-left,
+  .ador-burst-spark-right,
+  .ador-burst-badge-pop,
+  .ador-welcome-banner-enter,
+  .ador-welcome-curtain-sweep,
+  .ador-welcome-underline {
+    animation: none !important;
+    transform: none !important;
+  }
+  .ador-welcome-curtain-sweep {
+    display: none !important;
+  }
+  .ador-welcome-underline {
+    opacity: 1 !important;
+  }
+}
+
